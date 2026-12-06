@@ -1,0 +1,52 @@
+{
+  "name": "scrapingrabbit",
+  "displayName": "ScrapingRabbit",
+  "version": "0.1.0",
+  "description": "Web data for Claude: YouTube, TikTok and X transcripts, YouTube comments and channels, Instagram, TikTok and Snapchat profiles, Amazon, Walmart and App Store data, Google News, Maps, Trends and autocomplete, and SEO checks, through the ScrapingRabbit MCP server. Read-only; calls cost credits only when they return data.",
+  "author": {
+    "name": "ScrapingRabbit",
+    "url": "https://scrapingrabbit.com"
+  },
+  "homepage": "https://scrapingrabbit.com/docs",
+  "repository": "https://github.com/scrapingrabbit/scrapingrabbit-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "web-data",
+    "youtube-transcript",
+    "tiktok",
+    "instagram",
+    "amazon",
+    "seo",
+    "research"
+  ],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "ScrapingRabbit API key",
+      "description": "Starts with sr_live_. Create one at https://scrapingrabbit.com/login (100 free credits, no card).",
+      "sensitive": true
+    }
+  },
+  "mcpServers": {
+    "scrapingrabbit": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "scrapingrabbit-mcp@^0.2.1"
+      ],
+      "env": {
+        "SCRAPINGRABBIT_API_KEY": "${user_config.api_key}"
+      }
+    }
+  },
+  "network": {
+    "hosts": [
+      "api.scrapingrabbit.com",
+      "registry.npmjs.org"
+    ]
+  },
+  "privacyPolicyUrl": "https://scrapingrabbit.com/legal/privacy",
+  "termsOfServiceUrl": "https://scrapingrabbit.com/legal/terms",
+  "documentationUrl": "https://scrapingrabbit.com/docs"
+}

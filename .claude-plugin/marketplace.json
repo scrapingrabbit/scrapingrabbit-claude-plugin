@@ -1,0 +1,12 @@
+{
+  "name": "scrapingrabbit",
+  "description": "The ScrapingRabbit plugin for Claude Code: public web data (video transcripts, social profiles, products, search and SEO data) as JSON.",
+  "owner": { "name": "ScrapingRabbit", "url": "https://scrapingrabbit.com" },
+  "plugins": [
+    {
+      "name": "scrapingrabbit",
+      "source": "./",
+      "description": "Video transcripts, social profiles, product, search and SEO data in Claude through the ScrapingRabbit MCP server."
+    }
+  ]
+}
