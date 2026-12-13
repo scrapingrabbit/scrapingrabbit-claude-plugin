@@ -24,7 +24,7 @@
     "api_key": {
       "type": "string",
       "title": "ScrapingRabbit API key",
-      "description": "Starts with sr_live_. Create one at https://scrapingrabbit.com/login (100 free credits, no card).",
+      "description": "Starts with sr_live_. Create one at https://scrapingrabbit.com/login (1,000 free credits, no card).",
       "sensitive": true
     }
   },
