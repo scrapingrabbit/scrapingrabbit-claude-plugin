@@ -11,7 +11,7 @@ It adds the [ScrapingRabbit MCP server](https://github.com/scrapingrabbit/scrapi
 /plugin install scrapingrabbit@scrapingrabbit
 ```
 
-Claude Code asks for your API key when you enable the plugin and keeps it in secure storage. Create a key at [scrapingrabbit.com/login](https://scrapingrabbit.com/login): new accounts get 100 free credits, no card needed. The server runs locally with `npx`, so Node.js 18 or newer is required.
+Claude Code asks for your API key when you enable the plugin and keeps it in secure storage. Create a key at [scrapingrabbit.com/login](https://scrapingrabbit.com/login): new accounts get 1,000 free credits, no card needed. The server runs locally with `npx`, so Node.js 18 or newer is required.
 
 ## Use
 
@@ -22,7 +22,7 @@ Ask in plain words, for example:
 - "What do Amazon shoppers search for when they type 'standing desk'?"
 - "How much traffic does example.com get, and how old is the domain?"
 
-Most calls cost 1 credit and only when they return data; failed calls are free. Ask "how many ScrapingRabbit credits do I have?" to check your balance (free).
+Calls cost credits only when they return data (see [scrapingrabbit.com/pricing](https://scrapingrabbit.com/pricing) for credits per call); failed calls are free. Ask "how many ScrapingRabbit credits do I have?" to check your balance (free).
 
 ## Privacy
 
