@@ -1,0 +1,24 @@
+{
+  "name": "scrapingrabbit",
+  "version": "0.2.0",
+  "description": "Public web data through the ScrapingRabbit MCP server: YouTube, TikTok and X transcripts, YouTube comments and channels, Instagram and TikTok profiles, Amazon, Walmart and App Store data, Google News, Maps, Trends and autocomplete, and SEO checks. Read-only; calls cost credits only when they return data.",
+  "author": {
+    "name": "ScrapingRabbit",
+    "url": "https://scrapingrabbit.com"
+  },
+  "homepage": "https://scrapingrabbit.com/docs",
+  "repository": "https://github.com/scrapingrabbit/scrapingrabbit-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "web-data",
+    "web-scraping",
+    "youtube-transcript",
+    "tiktok",
+    "instagram",
+    "amazon",
+    "seo"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json"
+}

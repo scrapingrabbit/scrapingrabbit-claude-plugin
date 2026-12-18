@@ -13,6 +13,14 @@ It adds the [ScrapingRabbit MCP server](https://github.com/scrapingrabbit/scrapi
 
 Claude Code asks for your API key when you enable the plugin and keeps it in secure storage. Create a key at [scrapingrabbit.com/login](https://scrapingrabbit.com/login): new accounts get 1,000 free credits, no card needed. The server runs locally with `npx`, so Node.js 18 or newer is required.
 
+### Codex
+
+The repo also carries a Codex manifest (`.codex-plugin/plugin.json`) with the same skill and server (`mcp.json`). Codex passes your key to the server from the environment, so set it before starting Codex:
+
+```
+export SCRAPINGRABBIT_API_KEY=sr_live_...
+```
+
 ## Use
 
 Ask in plain words, for example:
