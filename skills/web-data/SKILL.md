@@ -13,6 +13,6 @@ How to use them well:
 2. Most calls cost 10 credits (each tool description gives its price). You pay only for successful calls. Failed calls are free, and so is a 404 (not found). A successful call with an empty result, such as a profile without posts, is charged like any other. `account_credits` is free; call it if the user asks about their balance or a call fails with a payment error.
 3. Read the result before answering, and quote numbers and text from it rather than from memory. Say which tool the data came from when it matters.
 4. For many items (for example 20 videos), say how many credits it will take and confirm before running them all.
-5. If a tool returns an error, read its code: `INVALID_PARAMETERS` means fix the input; `RATE_LIMITED` means wait the given seconds; `PAYMENT_REQUIRED` means the account is out of credits (top up at https://scrapingrabbit.com/pricing); a 404-style "not found" usually means the profile is private or the video has no captions.
+5. If a tool returns an error, read its code: `INVALID_PARAMETERS` means fix the input; `RATE_LIMITED` means wait the given seconds; `PAYMENT_REQUIRED` means the account is out of credits (top up at https://scrapingrabbit.com/dashboard/billing#credit-packs); a 404-style "not found" usually means the profile is private or the video has no captions.
 
 All tools are read-only: they never post, follow or change anything.
