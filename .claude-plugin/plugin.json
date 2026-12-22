@@ -1,7 +1,7 @@
 {
   "name": "scrapingrabbit",
   "displayName": "ScrapingRabbit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Web data for Claude: YouTube, TikTok and X transcripts, YouTube comments and channels, Instagram, TikTok and Snapchat profiles, Amazon, Walmart and App Store data, Google News, Maps, Trends and autocomplete, SEO checks, plus Spotify, SoundCloud, Pinterest, Twitch, Bluesky, Telegram, Weibo, Airbnb, Home Depot, Yahoo Finance, GitHub and research papers (170+ endpoints), through the ScrapingRabbit MCP server. Read-only; calls cost credits only when they return data.",
   "author": {
     "name": "ScrapingRabbit",
@@ -33,7 +33,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "scrapingrabbit-mcp@latest"
+        "scrapingrabbit-mcp@0.7.0"
       ],
       "env": {
         "SCRAPINGRABBIT_API_KEY": "${user_config.api_key}"
