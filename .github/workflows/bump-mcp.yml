@@ -1,0 +1,69 @@
+name: Bump the pinned MCP server
+
+# The plugin pins an exact scrapingrabbit-mcp version. Once a day, a few hours after that package's scheduled release,
+# and after every change to main, this checks npm and keeps one bump branch and pull request ready when a newer version
+# is out. A person merges it. If Actions may not open pull requests here, it opens an issue with the link instead.
+on:
+  schedule:
+    - cron: "37 12 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: bump-mcp
+
+permissions: {}
+
+jobs:
+  bump:
+    if: ${{ github.repository == 'scrapingrabbit/scrapingrabbit-claude-plugin' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # push the bump branch
+      pull-requests: write # open the pull request
+      issues: write # or the issue, when pull requests are refused
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - run: bash scripts/propose-bump.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  # A scheduled run that fails opens one issue, or comments on it if it is still open. The next scheduled or manual run
+  # that passes closes it. The issue is assigned because GitHub notifies assignees, but not people who do not watch the repo.
+  alert:
+    needs: [bump]
+    if: ${{ always() && github.event_name != 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: "Scheduled run failed: ${{ github.workflow }}"
+      ASSIGNEE: pushkarsingh32
+      EVENT: ${{ github.event_name }}
+      FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+      JOBS: "bump ${{ needs.bump.result }}"
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Open, update or close the failure issue
+        run: |
+          set -euo pipefail
+          # Only issues this workflow's token opened: anyone can open one with the same title.
+          OPEN=$(gh api --method GET "repos/$GH_REPO/issues" -f state=open -f creator='github-actions[bot]' -f per_page=100 --jq '.[] | select(.title == env.TITLE) | .number')
+          if [ "$FAILED" = "true" ]; then
+            if [ "$EVENT" != "schedule" ]; then echo "A manual run failed; whoever started it can see that."; exit 0; fi
+            BODY="$RUN_URL failed ($JOBS). The pinned scrapingrabbit-mcp version may go stale until this is fixed."
+            if [ -n "$OPEN" ]; then
+              gh issue comment "$(head -n 1 <<<"$OPEN")" --body "$BODY"
+            else
+              gh issue create --title "$TITLE" --assignee "$ASSIGNEE" --body "$BODY"
+            fi
+          else
+            for NUMBER in $OPEN; do gh issue close "$NUMBER" --comment "$RUN_URL passed."; done
+          fi

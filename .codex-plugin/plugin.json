@@ -1,6 +1,6 @@
 {
   "name": "scrapingrabbit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Public web data through the ScrapingRabbit MCP server: YouTube, TikTok and X transcripts, YouTube comments and channels, Instagram and TikTok profiles, Amazon, Walmart and App Store data, Google News, Maps, Trends and autocomplete, and SEO checks. Read-only; calls cost credits only when they return data.",
   "author": {
     "name": "ScrapingRabbit",
