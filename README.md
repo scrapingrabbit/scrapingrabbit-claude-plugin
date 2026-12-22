@@ -44,7 +44,7 @@ The plugin sends only the inputs you ask about (links, usernames, domains, searc
 
 ## Develop
 
-The server version is pinned in `.claude-plugin/plugin.json` and `mcp.json`. A daily workflow opens a pull request when npm has a newer one. By hand: `node scripts/bump-mcp.mjs <version>`, then `node --test scripts/bump-mcp.test.mjs`.
+The server version is pinned in `.claude-plugin/plugin.json` and `mcp.json`. A daily workflow opens a pull request (or an issue that links the branch, if Actions may not open pull requests here) when npm has a newer one. By hand: `node scripts/bump-mcp.mjs <version>`, then `node --test scripts/*.test.mjs`. A new pin always needs a new plugin version, or installed plugins do not update.
 
 ## License
 

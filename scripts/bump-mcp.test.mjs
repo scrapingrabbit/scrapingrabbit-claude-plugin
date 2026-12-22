@@ -1,6 +1,6 @@
 // Run: node --test scripts/bump-mcp.test.mjs
 import assert from "node:assert/strict";
-import { cpSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -55,5 +55,14 @@ test("anything but x.y.z is refused", (t) => {
   const root = copyOfRepo(t);
   for (const bad of ["latest", "", undefined, "^1.0.0", "1.0.0-beta.1", "1.0", "1.0.0\n", "1.0.0 --registry=https://x.test", "https://x.test/a.tgz"]) {
     assert.throws(() => bump(root, bad), /Not an x\.y\.z version/, String(bad));
+  }
+});
+
+test("files that disagree on a version stop the bump", (t) => {
+  for (const [file, pattern] of [["mcp.json", /@\d+\.\d+\.\d+/], [".codex-plugin/plugin.json", /"version": "/]]) {
+    const root = copyOfRepo(t);
+    const text = readFileSync(join(root, file), "utf8");
+    writeFileSync(join(root, file), text.replace(pattern, (match) => `${match}9`));
+    assert.throws(() => bump(root, "999.0.0"), /must be the same/, file);
   }
 });
