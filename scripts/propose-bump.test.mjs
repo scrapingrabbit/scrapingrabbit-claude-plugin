@@ -34,7 +34,13 @@ else if (command === "pr create") {
   state.issues.push({ number: 60, title: flag("--title"), body: flag("--body"), creator: "github-actions[bot]" });
   console.log("https://github.test/issues/60");
 } else if (command === "issue close") state.issues = state.issues.filter((i) => i.number !== Number(args[2]));
-else if (args.includes("PATCH")) {
+else if (args.includes("POST")) {
+  const number = Number(args.find((a) => a.startsWith("repos/")).match(/issues\\/(\\d+)\\/assignees$/)[1]);
+  const item = [...state.prs, ...state.issues].find((i) => i.number === number);
+  if (state.assign === "error") { console.error("gh: Validation Failed (HTTP 422)"); process.exitCode = 1; }
+  // GitHub answers with the item unchanged when the login cannot be assigned.
+  else { if (state.assign !== "ignored") item.assignee = fields()["assignees[]"]; print({ assignees: item.assignee ? [{ login: item.assignee }] : [] }); }
+} else if (args.includes("PATCH")) {
   const [, kind, number] = args.find((a) => a.startsWith("repos/")).match(/(pulls|issues)\\/(\\d+)$/);
   const item = state[kind === "pulls" ? "prs" : "issues"].find((i) => i.number === Number(number));
   Object.assign(item, fields(), { edited: true });
@@ -95,6 +101,7 @@ async function setup(t, { npmVersion = "999.0.0", workflow, ...state } = {}) {
     git,
     remote,
     state: () => JSON.parse(readFileSync(stateFile, "utf8")),
+    set: (change) => writeFileSync(stateFile, JSON.stringify({ ...JSON.parse(readFileSync(stateFile, "utf8")), ...change })),
     npm: (version) => executable("npm", `#!/bin/sh\necho ${version}\n`),
     /** One workflow run, on a fresh shallow checkout of main like actions/checkout makes. */
     propose: () => {
@@ -190,6 +197,29 @@ test("when Actions may not open pull requests, one issue links the branch, follo
   s.git(s.main, "push", "-q", "origin", "main");
   await s.propose();
   assert.deepEqual(s.state().issues.map((i) => [i.number, i.body]), [[7, "x"]], "ours is closed, a stranger's is untouched");
+});
+
+test("the pull request and the issue are assigned to the owner, who does not watch the repo", async (t) => {
+  const pr = await setup(t);
+  assert.equal((await pr.propose()).code, 0);
+  assert.equal(pr.state().prs[0].assignee, "pushkarsingh32");
+  const issue = await setup(t, { refuse: REFUSED });
+  assert.equal((await issue.propose()).code, 0);
+  assert.equal(issue.state().issues[0].assignee, "pushkarsingh32");
+});
+
+test("when assigning fails, the pull request or issue still exists once, and the next run assigns it", async (t) => {
+  for (const [kind, refuse] of [["prs", undefined], ["issues", REFUSED]]) {
+    for (const assign of ["error", "ignored"]) {
+      const s = await setup(t, { refuse, assign });
+      const result = await s.propose();
+      assert.equal(result.code, 0, result.out);
+      assert.match(result.out, /::warning::Could not assign #\d+ to pushkarsingh32/);
+      s.set({ assign: undefined });
+      await s.propose();
+      assert.deepEqual(s.state()[kind].map((item) => item.assignee), ["pushkarsingh32"], `${kind} ${assign}`);
+    }
+  }
 });
 
 test("any other pull request error fails the run", async (t) => {

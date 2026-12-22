@@ -9,11 +9,21 @@ PACKAGE=scrapingrabbit-mcp
 BRANCH=bump/scrapingrabbit-mcp
 ISSUE_TITLE="The pinned $PACKAGE is out of date"
 SITE="https://github.com/$GITHUB_REPOSITORY"
+ASSIGNEE=pushkarsingh32
 
 # Only an issue this workflow opened. Anyone can open one with the same title and edit its text later.
 open_issue() {
   gh api "repos/$GITHUB_REPOSITORY/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" |
     jq -r --arg title "$ISSUE_TITLE" '[.[] | select(.title == $title and .pull_request == null) | .number][0] // empty'
+}
+
+# The owner does not watch this repo, so only an assignment sends a notification. This is a step of its own, not
+# --assignee on create, so that a failure cannot stop the pull request or issue from being opened. Every run repeats it.
+assign() {
+  local assigned
+  assigned=$(gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$1/assignees" -f "assignees[]=$ASSIGNEE" --jq '.assignees[].login' || true)
+  # GitHub answers without an error, but also without the assignee, when that person cannot be assigned.
+  if ! grep -qx "$ASSIGNEE" <<<"$assigned"; then echo "::warning::Could not assign #$1 to $ASSIGNEE, so nobody may be notified."; fi
 }
 
 VERSION=$(npm view "$PACKAGE" version)
@@ -48,6 +58,7 @@ fi
 PR=$(gh pr list --head "$BRANCH" --base main --state open --json number,isCrossRepository --jq '[.[] | select(.isCrossRepository | not) | .number][0] // empty')
 if [ -n "$PR" ]; then
   gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$PR" -f title="$TITLE" -f body="$BODY" --jq .html_url
+  assign "$PR"
 elif ! OUT=$(gh pr create --head "$BRANCH" --base main --title "$TITLE" --body "$BODY" 2>&1); then
   echo "$OUT"
   # The repo or organisation setting is off. Any other error is a real failure.
@@ -61,7 +72,9 @@ elif ! OUT=$(gh pr create --head "$BRANCH" --base main --title "$TITLE" --body "
   else
     ISSUE=$(gh issue create --title "$ISSUE_TITLE" --body "$TEXT" | grep -oE '[0-9]+$')
   fi
+  assign "$ISSUE"
   echo "::warning::$PACKAGE $VERSION is not pinned yet. Actions may not open the pull request, so a person has to: $SITE/issues/$ISSUE"
 else
   echo "$OUT"
+  assign "$(grep -oE '[0-9]+$' <<<"$OUT" | tail -n 1)"
 fi
