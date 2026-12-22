@@ -32,7 +32,7 @@ Ask in plain words, for example:
 - "What do Amazon shoppers search for when they type 'standing desk'?"
 - "How much traffic does example.com get, and how old is the domain?"
 
-Calls cost credits only when they return data (see [scrapingrabbit.com/pricing](https://scrapingrabbit.com/pricing) for credits per call); failed calls are free. Ask "how many ScrapingRabbit credits do I have?" to check your balance (free).
+You pay only for successful calls. Failed calls are free, and so is a 404 (not found). A successful call with an empty result, such as a profile without posts, is charged like any other. See [scrapingrabbit.com/pricing](https://scrapingrabbit.com/pricing) for credits per call. Ask "how many ScrapingRabbit credits do I have?" to check your balance (free).
 
 ## Privacy
 
