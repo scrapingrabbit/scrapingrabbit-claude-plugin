@@ -1,6 +1,6 @@
 # ScrapingRabbit plugin for Claude Code
 
-Gives Claude real public web data through the [ScrapingRabbit](https://scrapingrabbit.com) API: YouTube, TikTok and X video transcripts, YouTube comments, tags and channels, Instagram, TikTok and Snapchat profiles and username checks, Amazon and Walmart products and keywords, App Store apps and reviews, Google News, Maps businesses, Trends and autocomplete, domain age, authority and traffic, email verification, plus Spotify, SoundCloud, Pinterest, Twitch, Bluesky, Telegram, Airbnb, Yahoo Finance, GitHub and research papers: 170+ endpoints in all.
+Gives Claude real public web data through the [ScrapingRabbit](https://scrapingrabbit.com) API: YouTube, TikTok and X video transcripts, YouTube comments, tags and channels, Instagram, TikTok, Snapchat, Facebook and LinkedIn profiles, username checks, Facebook and LinkedIn ad libraries, Facebook Marketplace, LinkedIn jobs, Amazon and Walmart products and keywords, App Store apps and reviews, Google News, Maps businesses, Trends and autocomplete, domain age, authority and traffic, email verification, plus Spotify, SoundCloud, Pinterest, Twitch, Bluesky, Telegram, Airbnb, Yahoo Finance, GitHub and research papers: 190+ endpoints in all.
 
 It adds the [ScrapingRabbit MCP server](https://github.com/scrapingrabbit/scrapingrabbit-mcp) (one read-only tool per endpoint; the plugin starts one exact, published version of it, so new endpoints arrive with plugin updates) and a short skill that tells Claude when to use the tools and how to handle costs and errors.
 
