@@ -11,6 +11,8 @@ It adds the [ScrapingRabbit MCP server](https://github.com/scrapingrabbit/scrapi
 /plugin install scrapingrabbit@scrapingrabbit
 ```
 
+Or in one line (Claude Code 2.1.275 or later): `/plugin install scrapingrabbit --marketplace scrapingrabbit/scrapingrabbit-claude-plugin`
+
 Claude Code asks for your API key when you enable the plugin and keeps it in secure storage. Create a key at [scrapingrabbit.com/login](https://scrapingrabbit.com/login): new accounts get 1,000 free credits, no card needed. The server runs locally with `npx`, so Node.js 18 or newer is required.
 
 To get new endpoints later, update the plugin in your terminal: `claude plugin marketplace update scrapingrabbit`, then `claude plugin update scrapingrabbit@scrapingrabbit`.
@@ -38,9 +40,13 @@ You pay only for successful calls. Failed calls are free, and so is a 404 (not f
 
 The plugin sends only the inputs you ask about (links, usernames, domains, search terms) and your API key to `api.scrapingrabbit.com`. See the [privacy policy](https://scrapingrabbit.com/legal/privacy) and [terms](https://scrapingrabbit.com/legal/terms).
 
+## Help
+
+Questions and bug reports: hello@scrapingrabbit.com, or an issue in this repository. For security reports see [SECURITY.md](SECURITY.md).
+
 ## Also available
 
-[MCP server for other clients](https://github.com/scrapingrabbit/scrapingrabbit-mcp) · [Agent skill](https://github.com/scrapingrabbit/scrapingrabbit-skills) · [Python](https://github.com/scrapingrabbit/scrapingrabbit-python) and [Node.js](https://github.com/scrapingrabbit/scrapingrabbit-node) clients · [API docs](https://scrapingrabbit.com/docs)
+[MCP server for other clients](https://github.com/scrapingrabbit/scrapingrabbit-mcp) · [Research workflows](https://github.com/scrapingrabbit/scrapingrabbit-skills) · [Python](https://github.com/scrapingrabbit/scrapingrabbit-python) and [Node.js](https://github.com/scrapingrabbit/scrapingrabbit-node) clients · [API docs](https://scrapingrabbit.com/docs)
 
 ## Develop
 
